@@ -1,0 +1,15 @@
+product,supplier,lead_time_days,cost_price,capacity
+Rice,SupplierA,2,55,1000
+Rice,SupplierB,4,52,1200
+Milk,SupplierA,1,22,500
+Milk,SupplierB,2,21,600
+Oil,SupplierA,3,110,1200
+Oil,SupplierB,5,105,1500
+Wheat,SupplierC,7,52.8,2100
+Wheat,SupplierD,4,54.73,3200
+Biscuits,SupplierD,2,10.92,2000
+Biscuits,SupplierA,1,9.85,2000
+Sugar,SupplierB,2,46.24,2100
+Sugar,SupplierA,2,43.37,1800
+Tea,SupplierB,2,81.45,4000
+Tea,SupplierC,2,83.62,3600
