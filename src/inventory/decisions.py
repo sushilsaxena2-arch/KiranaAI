@@ -20,7 +20,6 @@ def calc_safety_stock(demand_std, lead_time_days, z=1.65):
 
     z=1.65 ~ 95% service level
     """
-    #print("Decisions - calc safety stock - demand_std, lead_time_days, z\n", demand_std, lead_time_days, z)
     return int(max(0, z * demand_std * np.sqrt(lead_time_days)))
 
 
@@ -184,7 +183,6 @@ def compute_decisions(df, stock_df, suppliers_df):
             sigma,
             lead_time_days
         )
-        #print("Decisions - safety_stock\n", safety_stock)
 
         # ---------------------------------------------
         # REORDER QTY
@@ -212,8 +210,7 @@ def compute_decisions(df, stock_df, suppliers_df):
             urgent=urgent,
             suppliers_df=suppliers_df
         )
-        #print("decisions - supplier_plan\n", supplier_plan)
-        
+                
         if supplier_plan:
             allocations = supplier_plan["allocations"]
             fulfilled_qty = supplier_plan["fulfilled_qty"]
@@ -404,13 +401,5 @@ def compute_decisions(df, stock_df, suppliers_df):
             "forecast_90_days":
                 forecast_90
         })
-
-        #print("product details 1\n", product, current_stock, current_price) # biscuits 40 10.18
-        #print("product details 2\n", lead_time_days, lead_time_demand, lead_time_adjusted_demand) # 7 186 161
-        #print("product details 3\n", safety_stock, reorder_qty, urgent) #  19 165 False
-        #print("product details 4\n", fulfilled_qty, fully_met, len(allocations), allocations) # 165 True 2 [{'supplier': 'SupplierA', 'allocated_qty': 155, 'lead_time_days': 1, 'cost_price': 9.85}, {'supplier': 'SupplierD', 'allocated_qty': 10, 'lead_time_days': 2, 'cost_price': 10.92}]
-        #print("product details 5\n", round(historical_cost, 2), round(future_cost, 2), recommended_price) #  10.38 9.91 11.2
-        #print("product details 6\n", monthly_demand, strategic_adjusted_demand, bulk_order_qty) #  2423 2100 2383
-        #print("product details 7\n", round(current_revenue, 2), round(new_revenue, 2), round(current_profit, 2), round(new_profit, 2)) # 24666.14 23520.0 -496.72 2698.82
 
     return pd.DataFrame(results)

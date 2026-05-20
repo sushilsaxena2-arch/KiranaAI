@@ -6,11 +6,9 @@ import joblib
 def train_elasticity_model(df):
     models = {}
 
-    #for each product group, create demand-price elasticity model, each SKU has its own model
     for product, group in df.groupby("product"):
         group = group.dropna()
 
-        #not understood
         if len(group) < 20:
             continue
 
